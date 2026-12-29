@@ -46,7 +46,10 @@ function App() {
     window.addEventListener("appinstalled", handleAppInstalled);
 
     return () => {
-      window.removeEventListener("beforeinstallprompt", handleBeforeInstallPrompt);
+      window.removeEventListener(
+        "beforeinstallprompt",
+        handleBeforeInstallPrompt,
+      );
       window.removeEventListener("appinstalled", handleAppInstalled);
     };
   }, []);
@@ -58,7 +61,7 @@ function App() {
           "1. Abre esta página en Safari.\\n" +
           "2. Pulsa el botón Compartir.\\n" +
           "3. Selecciona 'Agregar a pantalla de inicio'.\\n" +
-          "4. Pulsa 'Agregar'."
+          "4. Pulsa 'Agregar'.",
       );
       return;
     }
@@ -66,7 +69,7 @@ function App() {
     if (!installPrompt) {
       window.alert(
         "La instalación no está disponible en este momento. " +
-          "Abre la página en Chrome o Edge y comprueba que esté publicada con HTTPS."
+          "Abre la página en Chrome o Edge y comprueba que esté publicada con HTTPS.",
       );
       return;
     }
@@ -109,7 +112,7 @@ function App() {
     return <Stethoscope size={32} />;
   }
 
-  const whatsapp = "https://wa.me/5215666280567";
+  const whatsapp = "https://wa.me/525525028960";
 
   const [busquedaModelo, setBusquedaModelo] = useState("");
 
@@ -118,9 +121,17 @@ function App() {
       nombre: "PENTAX MEDICAL",
       logo: "/img/marcas/pentax.png",
       modelos: [
-        "EG-2901", "EG-2900", "EG-2731", "EG-2990K", "EG-2990i",
-        "EC-3872TLK", "EC-3890Li", "ED-3410", "EC-3830LK",
-        "EG-3470K", "EC-3830L",
+        "EG-2901",
+        "EG-2900",
+        "EG-2731",
+        "EG-2990K",
+        "EG-2990i",
+        "EC-3872TLK",
+        "EC-3890Li",
+        "ED-3410",
+        "EC-3830LK",
+        "EG-3470K",
+        "EC-3830L",
       ],
       descripcion: "Equipos de endoscopia Pentax.",
       color: "pentax",
@@ -129,12 +140,36 @@ function App() {
       nombre: "OLYMPUS",
       logo: "/img/marcas/olympus.png",
       modelos: [
-        "GIF-100", "GIF-130", "GIF-140", "GIF-Q140", "GIF-150",
-        "GIF-Q150", "GIF-160", "GIF-Q160", "GIF-H170", "GIF-H180",
-        "GIF-Q180", "GIF-HQ190", "CF-100", "CF-130", "CF-140",
-        "CF-150", "CF-Q150", "CF-160", "CF-Q160", "CF-H170",
-        "CF-H180", "CF-Q180", "TJF-100", "TJF-130", "TJF-140",
-        "TJF-150", "TJF-160", "TJF-170", "TJF-Q180", "TJF-Q190",
+        "GIF-100",
+        "GIF-130",
+        "GIF-140",
+        "GIF-Q140",
+        "GIF-150",
+        "GIF-Q150",
+        "GIF-160",
+        "GIF-Q160",
+        "GIF-H170",
+        "GIF-H180",
+        "GIF-Q180",
+        "GIF-HQ190",
+        "CF-100",
+        "CF-130",
+        "CF-140",
+        "CF-150",
+        "CF-Q150",
+        "CF-160",
+        "CF-Q160",
+        "CF-H170",
+        "CF-H180",
+        "CF-Q180",
+        "TJF-100",
+        "TJF-130",
+        "TJF-140",
+        "TJF-150",
+        "TJF-160",
+        "TJF-170",
+        "TJF-Q180",
+        "TJF-Q190",
       ],
       descripcion: "Gastroscopios, colonoscopios y duodenoscopios Olympus.",
       color: "olympus",
@@ -143,11 +178,29 @@ function App() {
       nombre: "FUJINON",
       logo: "/img/marcas/fujinon.png",
       modelos: [
-        "EG-250", "EG-450WR", "EG-530WR", "EG-590WR", "EG-590ZW",
-        "EG-600WR", "EG-760Z", "EG-760R", "EC-201WL", "EC-250WL",
-        "EC-450LS", "EC-530LS", "EC-530DL", "EC-530WL", "EC-530HL",
-        "EC-590ZW", "EC-600", "EC-590WL", "EC-600WL", "EC-600HL",
-        "ED-530XT", "EB-530", "EB-580",
+        "EG-250",
+        "EG-450WR",
+        "EG-530WR",
+        "EG-590WR",
+        "EG-590ZW",
+        "EG-600WR",
+        "EG-760Z",
+        "EG-760R",
+        "EC-201WL",
+        "EC-250WL",
+        "EC-450LS",
+        "EC-530LS",
+        "EC-530DL",
+        "EC-530WL",
+        "EC-530HL",
+        "EC-590ZW",
+        "EC-600",
+        "EC-590WL",
+        "EC-600WL",
+        "EC-600HL",
+        "ED-530XT",
+        "EB-530",
+        "EB-580",
       ],
       descripcion: "Equipos de endoscopia Fujinon.",
       color: "fujinon",
@@ -158,14 +211,18 @@ function App() {
     .map((marca) => ({
       ...marca,
       modelos: marca.modelos.filter((modelo) =>
-        `${marca.nombre} ${modelo}`.toLowerCase().includes(busquedaModelo.trim().toLowerCase())
+        `${marca.nombre} ${modelo}`
+          .toLowerCase()
+          .includes(busquedaModelo.trim().toLowerCase()),
       ),
     }))
     .filter((marca) =>
       busquedaModelo.trim()
-        ? marca.nombre.toLowerCase().includes(busquedaModelo.trim().toLowerCase()) ||
+        ? marca.nombre
+            .toLowerCase()
+            .includes(busquedaModelo.trim().toLowerCase()) ||
           marca.modelos.length > 0
-        : true
+        : true,
     );
 
   const crearLinkModelo = (marca, modelo = "") => {
@@ -174,7 +231,6 @@ function App() {
       : `Hola, me interesa información sobre los servicios de reparación, renta y venta de equipos ${marca}.`;
     return `https://wa.me/5215666280567?text=${encodeURIComponent(mensaje)}`;
   };
-
 
   return (
     <main>
@@ -447,13 +503,17 @@ function App() {
 
         <div className="equipment-brands-grid">
           {marcasFiltradas.map((marca) => (
-            <article className={`equipment-brand-card ${marca.color}`} key={marca.nombre}>
+            <article
+              className={`equipment-brand-card ${marca.color}`}
+              key={marca.nombre}
+            >
               <div className="equipment-brand-top">
                 <div className="equipment-brand-logo">
                   <img src={marca.logo} alt={`Logotipo ${marca.nombre}`} />
                 </div>
                 <span className="equipment-count">
-                  {marca.modelos.length} {marca.modelos.length === 1 ? "modelo" : "modelos"}
+                  {marca.modelos.length}{" "}
+                  {marca.modelos.length === 1 ? "modelo" : "modelos"}
                 </span>
               </div>
 
@@ -521,8 +581,8 @@ function App() {
           <ShieldCheck size={22} />
           <p>
             <strong>¿No encuentras tu modelo?</strong> Contáctanos. El listado
-            muestra modelos de referencia; también puedes consultarnos por
-            otros equipos de estas marcas.
+            muestra modelos de referencia; también puedes consultarnos por otros
+            equipos de estas marcas.
           </p>
         </div>
       </section>
